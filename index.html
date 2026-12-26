@@ -283,6 +283,10 @@
         window.addEventListener("click", enterFullscreen, { once: true });
         window.addEventListener("load", () => {
             keepScreenAwake();
+              if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            }
+            
         });
 
         let wakeLock = null;
