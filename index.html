@@ -280,14 +280,20 @@
             startTimer();
         }
 
-        window.addEventListener("click", enterFullscreen, { once: true });
+              window.addEventListener("click", enterFullscreen, { once: true });
         window.addEventListener("load", () => {
             keepScreenAwake();
-              if ("serviceWorker" in navigator) {
+            if ("serviceWorker" in navigator) {
+                let swReloading = false;
+                navigator.serviceWorker.addEventListener("controllerchange", () => {
+                    if (swReloading) return;
+                    swReloading = true;
+                    window.location.reload();
+                });
                 navigator.serviceWorker.register("./sw.js").catch(() => {});
             }
-            
         });
+
 
         let wakeLock = null;
 
