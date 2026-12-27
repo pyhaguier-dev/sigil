@@ -1,4 +1,4 @@
-const CACHE_NAME = "slideshow-temp-v1.1";
+const CACHE_NAME = "slideshow-temp-v2";
 const ASSETS = [
     "./",
     "./index.html",
