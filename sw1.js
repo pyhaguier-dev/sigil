@@ -1,4 +1,4 @@
-const CACHE_NAME = "slideshow-temp-v4";
+const CACHE_NAME = "slideshow-temp-v5";
 const ASSETS = [
     "./",
     "./index.html",
@@ -40,15 +40,21 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
         caches.match(event.request).then((cached) => {
             if (cached) return cached;
-            return fetch(event.request).then((response) => {
-                if (response && response.status === 200 && response.type === "basic") {
-                    const copy = response.clone();
-                    event.waitUntil(
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy))
-                    );
-                }
-                return response;
-            }).catch(() => cached);
+
+            return fetch(event.request)
+                .then((response) => {
+                    if (response && response.status === 200 && response.type === "basic") {
+                        const copy = response.clone();
+                        event.waitUntil(
+                            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy))
+                        );
+                    }
+                    return response;
+                })
+                .catch((error) => {
+                    console.warn("[sw.js] Fetch failed:", event.request.url, error);
+                    return Response.error();
+                });
         })
     );
 });
