@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Sigil</title>
+    <title>Fullscreen Slideshow</title>
     <style>
         * {
             margin: 0;
@@ -67,10 +67,10 @@
             -webkit-backdrop-filter: blur(8px);
             backdrop-filter: blur(8px);
             color: #fff;
-            padding: 8px 1px;
+            padding: 8px 16px;
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 4px 1px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
             font-family: sans-serif;
             font-size: 14px;
             opacity: 0;
@@ -108,21 +108,23 @@
     <script>
         const folderPath = "image/";
 
-        const slides = [
+       const slides = [
             { file: "photo1.jpeg", title: "1. I AM WHAT I AM AND THAT IS ENOUGH"},
             { file: "photo2.jpeg", title: "2. GOOD HEALTH, HEAVEN, JOY, HAPPINESS, YOUTH"},
             { file: "photo3.jpeg", title: "3. I AM YOUNG, I AM STRONG, I AM HANDSOME"},
             { file: "photo4.jpeg", title: "4. LOVE AND LIBIDO"},
             { file: "photo6.jpeg", title: "6. TOUS LES JOURS, À TOUS POINTS DE VUE, JE VAIS DE MIEUX EN MIEUX"},
             { file: "photo8.jpeg", title: "7. POSITIF"},
-             { file: "photo9.jpeg", title: "8. REIKI"},
+            { file: "photo9.jpeg", title: "8. REIKI"},
             { file: "photo10.jpeg", title: "9. I AM HEALTHY AND WHOLE"}
-           	           ];
+          ];
 
         const images = slides.map(slide => folderPath + slide.file);
-     const intervalTime = 88802.168021680216802168021680218;
-   
-        const titleDuration = 1000;
+       const intervalTime = 88802.168021680216802168021680218;
+
+        // const intervalTime = 1387.5338753387533875338753387534;
+         const intervalTime = 88802.168021680216802168021680218;
+         const titleDuration = 1000;
 
         let currentIndex = 0;
         let timer = null;
@@ -282,20 +284,10 @@
             startTimer();
         }
 
-              window.addEventListener("click", enterFullscreen, { once: true });
+        window.addEventListener("click", enterFullscreen, { once: true });
         window.addEventListener("load", () => {
             keepScreenAwake();
-            if ("serviceWorker" in navigator) {
-                let swReloading = false;
-                navigator.serviceWorker.addEventListener("controllerchange", () => {
-                    if (swReloading) return;
-                    swReloading = true;
-                    window.location.reload();
-                });
-                navigator.serviceWorker.register("./sw1.js").catch(() => {});
-            }
         });
-
 
         let wakeLock = null;
 
